@@ -22,6 +22,40 @@
 .book-navigation{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 0 6px}.book-navigation button{font-size:14px;padding:9px 10px;white-space:nowrap}.book-location{font:12px system-ui,sans-serif;color:#6c5c45;text-align:center}.book-progress{display:block;height:6px;accent-color:#9c834f}
 .book-paper textarea{background:#fffefb;color:#30271e;border-color:#d4c3a8;font:16px/1.5 system-ui,sans-serif}.book-paper label,.book-paper button,.book-feedback{font:15px/1.5 system-ui,sans-serif}
 @media(max-width:420px){.book-toolbar{gap:6px}.book-select select{font-size:13px;padding:9px 4px}.book-font button{font-size:13px;padding:9px 6px}.book-paper{min-height:340px}.book-cover-page{min-height:0;padding:10px}}
+
+/* Full-screen flipbook; page layout is measured at the actual reading size. */
+.book-flip[hidden]{display:none}
+.book-flip{position:fixed;inset:0;z-index:10000;margin:0;background:#e8dfd0;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));height:100%;height:100dvh;overflow:hidden}
+.book-flip .book-toolbar,.book-flip .book-navigation{margin:0;padding:0;flex:none;width:min(100%,1100px);align-self:center;align-items:center}
+.book-flip .book-toolbar button,.book-flip .book-toolbar select{font:600 13px system-ui;padding:9px 8px}
+.book-flip .book-select{font-size:0}.book-flip .book-select select{margin:0}
+.book-flip .book-draft{margin:0;text-align:center;font-size:10px;flex:none}
+.flip-stage{position:relative;display:flex;justify-content:center;align-items:stretch;flex:1;min-height:0;width:min(100%,1100px);align-self:center;perspective:1600px;touch-action:pan-y}
+.flip-stage .book-paper{min-height:0;height:100%;width:100%;max-width:550px;flex:0 1 550px;margin:0;border-radius:3px;padding:clamp(13px,3vw,34px);display:flex;flex-direction:column;overflow:hidden;line-height:1.55;box-shadow:2px 5px 16px #49361d26,inset 5px 0 12px #b79b6614}
+.flip-stage.spread .book-paper{width:50%;flex:0 0 50%}
+.flip-stage.spread .book-paper:first-child{border-radius:4px 0 0 4px;box-shadow:-3px 5px 15px #49361d25,inset -14px 0 20px -16px #80633888}
+.flip-stage.spread .book-paper:nth-child(2){border-radius:0 4px 4px 0;box-shadow:3px 5px 15px #49361d25,inset 14px 0 20px -16px #80633888}
+.flip-stage .book-kicker{margin:0 0 12px;font-size:10px;line-height:1.25;letter-spacing:.07em;flex:none}
+.flip-stage .book-title{font-size:1.65em;margin:0 0 .6em;line-height:1.15}
+.flip-body{flex:1;min-height:0;overflow:hidden;display:flow-root;overflow-wrap:anywhere}
+.flip-body p{margin:0 0 .75em}.flip-body h3,.flip-body h4{font-size:1.12em;margin:.65em 0 .4em}
+.flip-stage .flip-number{margin:5px 0 0;text-align:center;color:#8b7555;font:11px system-ui;flex:none}
+.flip-stage .flip-photo{justify-content:center;text-align:center}
+.flip-photo .book-figure{flex:1;min-height:0;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.flip-photo .book-figure img{min-height:0;max-height:100%;max-width:100%;height:auto;object-fit:contain;flex:0 1 auto}
+.flip-stage .flip-reflection{display:flex;flex-direction:column;gap:6px}
+.flip-reflection .book-title{margin:0}
+.flip-reflection label{margin:0;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+.flip-reflection textarea{resize:none;flex:1;min-height:46px;width:100%;background:repeating-linear-gradient(#fffdf8 0px,#fffdf8 26px,#e2d9c8 27px,#fffdf8 28px);line-height:28px;padding:0 8px;font-size:16px}
+.flip-reflection .book-feedback{min-height:1.25em;font-size:12px;margin:0}
+.flip-reflection .book-primary{flex:none;padding:8px 12px;font-size:13px}
+.flip-stage .flip-measure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;z-index:-1}
+.flip-stage .flip-forward{animation:flip-forward .36s cubic-bezier(.2,.7,.2,1) both;transform-origin:left center}
+.flip-stage .flip-back{animation:flip-back .36s cubic-bezier(.2,.7,.2,1) both;transform-origin:right center}
+@keyframes flip-forward{from{transform:rotateY(-22deg) translateX(10px);opacity:.55}to{transform:none;opacity:1}}
+@keyframes flip-back{from{transform:rotateY(22deg) translateX(-10px);opacity:.55}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.flip-stage .flip-forward,.flip-stage .flip-back{animation:none}}
+@media(max-height:500px){.book-flip{gap:3px}.book-flip .book-draft{display:none}.flip-stage .book-paper{padding:10px 14px}.flip-stage .book-kicker{margin-bottom:4px}}
 </style><main><header><small>THE GATHERING PLACE • 2027</small><h1>You're Becoming</h1><p>Same God. Stronger You. Brighter Tomorrows.</p></header><section id="login"><h2>Member sign-in</h2><p>Invitation-only access. Use your existing account email and password.</p><form id="signin"><label>Email <input id="email" type="email" required autocomplete="username"></label><label>Password <input id="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form><button id="magic">Email me a sign-in link</button><p>Use the email approved by your ministry administrator.</p></section><p id="status" role="status"></p><div id="portal" hidden><button id="logout">Sign out</button><section id="registration"><h2>Membership registration</h2><p>December preview is free. January–April membership is $15, retreat included.</p><form id="regform"><label>Full name <input id="fullname" required maxlength="120"></label><label><input type="checkbox" id="book"> Optional physical planner ($5)</label><label><input type="checkbox" id="retreat"> Interested in attending the retreat</label><p id="total">$15 total</p><button>Submit registration</button></form><p id="regstatus"></p><p>Payment instructions coming soon. No payment is collected here.</p></section><section id="admin" hidden><h2>Administrator · assignment progress</h2><button id="refresh">Refresh progress</button><pre id="report" style="white-space:pre-wrap"></pre><h3>Approved invitations</h3><form id="inviteform"><label>Email <input id="inviteemail" type="email" required></label><button>Approve email</button></form><button id="loadinvites">View approved emails</button><div id="invitelist"></div><button id="invitecopy">Copy invitation message</button><p><small>Approval does not send email. Copy the invitation and send it to the approved member.</small></p><h3>Members · payments · book orders</h3><button id="registrations">Load registrations</button><div id="reglist"></div><h3>Lessons</h3><button id="lessons">Load lessons</button><div id="lessonlist"></div><h3>Events</h3><button id="events">Load events</button><div id="eventlist"></div></section><section><h2>Start Here</h2><p>Meet the founder, discover our mission and learn how to participate in the You're Becoming experience.</p><p>Introduction video coming soon.</p></section><section id="plannerstudio"><h2>Planner Library</h2><div id="plannerstudioitems"></div></section><section id="workbook"><small>YOU’RE BECOMING · WORKBOOK</small><h2>My Workbook</h2><p>Discover who you are. Develop what is within you. Live from that understanding.</p><div id="chapterroot">Chapter materials coming soon.</div></section><section><h2>Conversations on Becoming</h2><p>Interviews with local female leaders connect the workbook to real-life leadership and personal development.</p><p>First featured interview: January 23 gathering. Recording coming soon.</p></section><section><small>JANUARY • BEYOND THE LABELS</small><h2>My development journey</h2><p>Grounded in God-given identity.</p><p>Recognize your value. Renew your mind. Practice the truth. Add value to others.</p><label for="cycle">Choose your learning cycle</label><select id="cycle"><option value="0">January 9 · Launch and orientation</option><option value="1">January 10–23 · Independent development</option></select><h3 id="objective"></h3><p id="meeting"></p><progress id="progress" max="6" value="0"></progress><p id="count" aria-live="polite"></p></section><section><h2>My assignments</h2><div id="tasks"></div><p id="reading"></p><aside>Featured leadership interview: Beyond the Labels. Guest and recording to be announced. Complete the assigned workbook material and connect the interview to biblical identity.</aside><h3>Reflect</h3><label id="question" for="reflection"></label><textarea id="reflection"></textarea><h3>Apply</h3><p id="practice"></p><label for="action">My practical step</label><textarea id="action"></textarea><h3>Evaluate</h3><label for="growth">What did I learn, practice or recognize?</label><textarea id="growth"></textarea></section><section><h2>My weekly planner</h2><label for="plan">Priorities and time for study</label><textarea id="plan"></textarea><button id="save">Save my progress and private entries</button> <button id="export">Export my entry</button></section><section><h2>My personal planner</h2><div class="calendarbar"><button id="prevmonth" aria-label="Previous month">‹</button><h3 id="monthtitle"></h3><button id="nextmonth" aria-label="Next month">›</button></div><div id="calendar" class="calendar"></div><p><small>Pink outline: ministry event. Select a day to open its private planner.</small></p><label>Planner date <input id="plannerdate" type="date"></label><h3>Weekly habit tracker</h3><p id="weektitle"></p><div id="habitgrid" class="habitgrid"></div><p id="habitstatus" role="status"></p><button id="habitsave">Save weekly habits</button><div id="plannerfields"></div><button id="plannersave">Save private planner</button><p id="plannerstatus" role="status"></p></section><section><h2>Published lessons and events</h2><div id="published"></div></section></div><footer>Small steps. Big purpose.</footer></main><script type="module">import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm";const db=createClient("https://ucudchsbuzfvbnntrdto.supabase.co","sb_publishable_JQ9INrATqGKrrgW_7TZBHQ_RXUQBHiv");const cycles=[{objective:"Recognize the difference between who I am and what I do.",meeting:"January 9 — Brunch, welcome video, Tamika’s website demonstration, workbook introduction, discussion and game",reading:"Foundational scripture: Genesis 1:26–27; Romans 8:14–17; James 1:22–25",question:"What labels have shaped how I see myself?",practice:"Identify three labels and examine them in light of scripture."},{objective:"Practice making decisions grounded in biblical identity.",meeting:"January 23 — Zoom discussion of the featured leadership interview and workbook",reading:"Assigned Bible reading: Genesis 1–3; Romans 8; James 1:19–27",question:"How does my understanding of identity influence my decisions?",practice:"Recognize when you seek unnecessary approval. Practice responding according to biblical truth and intentionally invest in one neglected area of your life."}];const names=["Read the Word","Watch the assigned video","Reflect","Put it into practice","Prepare for discussion","Evaluate growth"];const state=cycles.map(()=>({checks:names.map(()=>false),reflection:"",action:"",growth:"",plan:""}));const el=id=>document.getElementById(id);let current=0;function progress(){const n=state[current].checks.filter(Boolean).length;el("progress").value=n;el("count").textContent=n+" of 6 activities completed";}function render(){const c=cycles[current],s=state[current];for(const k of ["objective","meeting","reading","question","practice"])el(k).textContent=c[k];el("tasks").replaceChildren();names.forEach((name,i)=>{const label=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.checked=s.checks[i];input.onchange=()=>{s.checks[i]=input.checked;progress()};label.append(input," "+name);el("tasks").append(label)});for(const k of ["reflection","action","growth","plan"])el(k).value=s[k];progress()}for(const k of ["reflection","action","growth","plan"])el(k).oninput=()=>state[current][k]=el(k).value;el("cycle").onchange=()=>{current=Number(el("cycle").value);render()};el("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({cycle:cycles[current],entry:state[current]},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="development-entry.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();let user=null;const status=t=>el("status").textContent=t;const key=i=>"2027-01-"+i;async function load(){const [a,b]=await Promise.all([db.from("yb_progress").select("cycle,task,completed").eq("user_id",user.id),db.from("yb_private_entries").select("entry_key,content").eq("user_id",user.id)]);if(a.error||b.error)throw Error("Unable to load saved entries.");for(let i=0;i<state.length;i++){const s=state[i];s.checks=names.map(n=>a.data.some(x=>x.cycle===key(i)&&x.task===n&&x.completed));const v=b.data.find(x=>x.entry_key===key(i))?.content||{};for(const k of ["reflection","action","growth","plan"])s[k]=typeof v[k]==="string"?v[k]:""}render()}async function enter(){const {data,error}=await db.auth.getUser();if(error||!data.user)return;user=data.user;let m=await db.from("yb_members").select("role,active").eq("user_id",user.id).maybeSingle();if(!m.error&&!m.data){const claim=await db.from("yb_members").insert({user_id:user.id,role:"member",active:true});if(!claim.error)m=await db.from("yb_members").select("role,active").eq("user_id",user.id).maybeSingle()}if(m.error||!m.data?.active){await db.auth.signOut();user=null;status("This account has not been invited.");return}await load();el("login").hidden=true;el("portal").hidden=false;el("admin").hidden=m.data.role!=="admin";el("registration").hidden=m.data.role==="admin";status("Signed in. Use Save to keep your changes.");await loadRegistration();await loadPlanner();await loadHabits();await loadPublished();await loadWorkbook();await loadPlannerStudio(m.data.role)}el("signin").onsubmit=async e=>{e.preventDefault();try{const a=await db.auth.signInWithPassword({email:el("email").value,password:el("password").value});el("password").value="";if(a.error)throw Error("Sign-in failed. Check your credentials.");await enter()}catch(e){status(e.message)}};el("save").onclick=async()=>{if(!user)return;el("save").disabled=true;try{const i=current,s=state[i],uid=user.id;const a=await db.from("yb_progress").upsert(names.map((n,j)=>({user_id:uid,cycle:key(i),task:n,completed:s.checks[j],updated_at:new Date().toISOString()})));if(a.error)throw a.error;const b=await db.from("yb_private_entries").upsert({user_id:uid,entry_key:key(i),content:{reflection:s.reflection,action:s.action,growth:s.growth,plan:s.plan}});if(b.error)throw b.error;status("Progress and private entries saved.")}catch(e){status("Save incomplete. Please retry.")}finally{el("save").disabled=false}};el("refresh").onclick=async()=>{const a=await db.from("yb_progress").select("user_id,cycle,task,completed");if(a.error){status("Unable to load report.");return}const totals={};for(const x of a.data){const k=x.user_id+" / "+x.cycle;totals[k]=(totals[k]||0)+(x.completed?1:0)}el("report").textContent=Object.entries(totals).map(([k,v])=>k+": "+v+"/6").join("\n")||"No recorded progress yet."};el("logout").onclick=async()=>{const a=await db.auth.signOut();if(a.error){status("Sign-out failed.");return}location.reload()};function field(parent,label,value,type="text"){const l=document.createElement("label"),i=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")i.type=type;if(type==="checkbox")i.checked=!!value;else i.value=value??"";l.append(label+" ",i);parent.append(l);return i}function btn(parent,label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){status("Operation failed. Please retry.")}finally{b.disabled=false}};parent.append(b)}async function listEditor(table,target,fields,allowNew){const request=db.from(table).select("*");const a=await (table==="yb_lessons"?request.not("title","like","Workbook artwork — %"):request);if(a.error)throw a.error;const root=el(target);root.replaceChildren();function editor(row){const box=document.createElement("section");root.append(box);const inputs=fields.map(([k,label,type])=>[k,field(box,label,row[k],type),type]);btn(box,"Save",async()=>{const values=Object.fromEntries(inputs.map(([k,i,t])=>[k,t==="checkbox"?i.checked:(t==="date"&&!i.value?null:i.value)]));const id=table==="yb_registrations"?"user_id":"id";const q=row[id]?db.from(table).update(values).eq(id,row[id]).select(id):db.from(table).insert(values).select(id);const z=await q;if(z.error||!z.data?.length)throw Error("Save failed");status("Saved.");await listEditor(table,target,fields,allowNew)})}a.data.forEach(editor);if(allowNew)btn(root,"Add new",()=>editor({}));if(!a.data.length&&!allowNew)root.textContent="No registrations yet."}el("registrations").onclick=()=>listEditor("yb_registrations","reglist",[["display_name","Member name"],["payment_status","Payment status (pending, verified, waived)"],["book_order","Physical planner ordered","checkbox"],["book_fulfilled","Planner delivered","checkbox"],["retreat_rsvp","Retreat RSVP","checkbox"]],false).catch(()=>status("Unable to load registrations."));el("lessons").onclick=()=>listEditor("yb_lessons","lessonlist",[["title","Lesson title"],["body","Lesson content","textarea"],["teaching_url","Featured video link","url"],["published","Published","checkbox"]],true).catch(()=>status("Unable to load lessons."));el("events").onclick=()=>listEditor("yb_events","eventlist",[["title","Event title"],["event_date","Date","date"],["details","Details","textarea"],["published","Published","checkbox"]],true).catch(()=>status("Unable to load events."));el("magic").onclick=async()=>{const email=el("email").value.trim();if(!email||!el("email").checkValidity()){status("Enter your invited email.");return}const a=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});status(a.error?"Unable to request a sign-in link.":"If delivery succeeds, check your inbox and spam folder for the sign-in link. Portal access requires approval.")};
 el("book").onchange=()=>el("total").textContent=el("book").checked?"$20 total":"$15 total";
 async function loadRegistration(){const a=await db.from("yb_registrations").select("*").eq("user_id",user.id).maybeSingle();if(a.error){el("regstatus").textContent="Unable to load registration.";return}if(a.data){el("regform").hidden=true;el("regstatus").textContent="Registration received. Payment status: "+a.data.payment_status+(a.data.book_order?". Physical planner requested.":"")}}
@@ -50,74 +84,137 @@ async function loadWorkbook(){
   }
   const make=(tag,cls,words)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(words!==undefined)node.textContent=words;return node;};
   const caption=(key,alt,credit)=>{if(!art[key])return null;const f=make("figure","book-figure"),img=make("img");img.src=art[key];img.alt=alt;f.append(img);if(credit)f.append(make("figcaption","",credit));return f;};
-  function paginate(body){
-    const lines=body.split("\n").filter(x=>x.trim());const pages=[];let current=[],length=0;
-    for(const line of lines){const n=line.trim();if(current.length&&((length+n.length>1900&& !/^#{1,3} /.test(current[current.length-1].trim()))||(length>950&&/^# /.test(n)))){pages.push(current);current=[];length=0;}current.push(line);length+=line.length+1;}
-    if(current.length||!pages.length)pages.push(current);return pages;
-  }
-  const chapters=rows.map(({row,key})=>({row,key,pages:paginate(row.body)}));
-  const shell=make("div","book-reader");root.append(shell);
+  const chapters=rows;
+  const preview=make("div","book-reader");root.append(preview);
+  if(draft)preview.append(make("p","book-draft","Private administrator preview · Not published"));
+  const cover=make("article","book-paper book-cover-page");preview.append(cover);
+  const coverArt=caption("cover","You're Becoming: The Process of Becoming a Champion by Chantel Coates");
+  if(coverArt)cover.append(coverArt);else cover.append(make("small","book-kicker","CHANTEL COATES"),make("h2","book-title","You're Becoming"),make("p","book-subtitle","The Process of Becoming a Champion"));
+  const open=make("button","book-primary","Begin reading");open.type="button";cover.append(open);
+  const shell=make("div","book-reader book-flip");shell.hidden=true;shell.setAttribute("role","dialog");shell.setAttribute("aria-modal","true");shell.setAttribute("aria-label","Workbook flipbook");root.append(shell);
+  const bar=make("div","book-toolbar"),close=make("button","","Close"),label=make("label","book-select","Contents"),select=make("select");
+  select.setAttribute("aria-label","Choose a workbook chapter");close.type="button";
+  const option=(title,value)=>{const o=make("option","",title);o.value=value;select.append(o);};
+  option("Cover",-1);chapters.forEach((c,i)=>option(c.row.title.replace(/^Workbook — /,""),i));option("About the author",chapters.length);
+  label.append(select);const sizes=make("div","book-font"),small=make("button","","A−"),large=make("button","","A+");small.type=large.type="button";small.setAttribute("aria-label","Decrease font size");large.setAttribute("aria-label","Increase font size");sizes.append(small,large);bar.append(close,label,sizes);shell.append(bar);
   if(draft)shell.append(make("p","book-draft","Private administrator preview · Not published"));
-  const bar=make("div","book-toolbar"), label=make("label","book-select","Contents"), select=make("select");
-  select.setAttribute("aria-label","Choose a workbook chapter");
-  const coverOption=make("option","","Cover");coverOption.value="-1";select.append(coverOption);
-  for(let i=0;i<chapters.length;i++){const opt=make("option","",chapters[i].row.title.replace(/^Workbook — /,""));opt.value=i;select.append(opt);}
-  const authorOption=make("option","","About the author");authorOption.value=chapters.length;select.append(authorOption);label.append(select);
-  const sizes=make("div","book-font"),small=make("button","","A−"),large=make("button","","A+");
-  small.type=large.type="button";small.setAttribute("aria-label","Decrease reading font size");large.setAttribute("aria-label","Increase reading font size");sizes.append(small,large);bar.append(label,sizes);shell.append(bar);
-  const paper=make("article","book-paper");paper.tabIndex=-1;shell.append(paper);
-  const nav=make("nav","book-navigation"),prev=make("button","","‹ Previous"),loc=make("span","book-location"),next=make("button","","Next ›");
-  nav.setAttribute("aria-label","Book page navigation");prev.type=next.type="button";nav.append(prev,loc,next);shell.append(nav);
-  const meter=make("progress","book-progress");meter.setAttribute("aria-label","Workbook reading progress");shell.append(meter);
-  let chapter=-1, page=0, ticket=0, dirty=false, font=18;
-  small.onclick=()=>{font=Math.max(15,font-1);paper.style.setProperty("--book-font",font+"px")};large.onclick=()=>{font=Math.min(26,font+1);paper.style.setProperty("--book-font",font+"px")};
-  const total=1+chapters.reduce((s,c)=>s+c.pages.length+1,0)+1;
-  const globalPage=()=>chapter<0?1:chapter>=chapters.length?total:2+chapters.slice(0,chapter).reduce((s,c)=>s+c.pages.length+1,0)+page;
-  function canLeave(){return !dirty||confirm("Leave unsaved reflection changes?");}
-  function go(c,p,scroll){if(!canLeave()){select.value=chapter;return;}chapter=c;page=p;render();if(scroll)paper.scrollIntoView({block:"start",behavior:"smooth"});}
-  function goNext(){if(chapter<0)go(0,0,true);else if(chapter<chapters.length){if(page<chapters[chapter].pages.length)go(chapter,page+1,true);else go(chapter+1,0,true);}}
-  function goBack(){if(chapter===chapters.length)go(chapter-1,chapters[chapter-1].pages.length,true);else if(chapter>=0){if(page>0)go(chapter,page-1,true);else if(chapter>0)go(chapter-1,chapters[chapter-1].pages.length,true);else go(-1,0,true);}}
-  select.onchange=()=>go(Number(select.value),0,true);prev.onclick=goBack;next.onclick=goNext;
-  function inline(node,line){const parts=line.split(/(\*\*[^*]+\*\*)/g);for(const part of parts){if(part.startsWith("**")&&part.endsWith("**"))node.append(make("strong","",part.slice(2,-2)));else node.append(document.createTextNode(part));}}
-  async function render(){
-    const current=++ticket;dirty=false;paper.replaceChildren();paper.className="book-paper";select.value=chapter;
-    prev.disabled=chapter<0;next.disabled=chapter===chapters.length;loc.textContent="Page "+globalPage()+" of "+total;meter.max=total;meter.value=globalPage();
-    if(chapter===-1){
-      paper.classList.add("book-cover-page");
-      const cover=caption("cover","You're Becoming: The Process of Becoming a Champion by Chantel Coates");
-      if(cover)paper.append(cover);else{paper.append(make("small","book-kicker","CHANTEL COATES"),make("h2","book-title","You're Becoming"),make("p","book-subtitle","The Process of Becoming a Champion"));}
-      const open=make("button","book-primary","Begin reading");open.type="button";open.onclick=goNext;paper.append(open);
-      return;
-    }
-    if(chapter===chapters.length){
-      paper.append(make("small","book-kicker","ABOUT THE AUTHOR"),make("h2","book-title","Chantel Coates"));const photo=caption("author","Chantel Coates, present-day portrait");if(photo)paper.append(photo);
-      const back=make("button","book-primary","Return to cover");back.onclick=()=>go(-1,0,true);paper.append(back);return;
-    }
-    const {row,key,pages}=chapters[chapter];const title=row.title.replace(/^Workbook — /,"");
-    paper.append(make("small","book-kicker","YOU’RE BECOMING"),make("h2","book-title",title));
-    if(page===pages.length){
-      paper.append(make("h3","","My private reflection"));
-      const entry=field(paper,"My private reflection for this section","","textarea");entry.disabled=true;
-      const feedback=make("p","book-feedback");feedback.setAttribute("role","status");paper.append(feedback);
-      const saved=await db.from("yb_private_entries").select("content").eq("user_id",user.id).eq("entry_key",key).maybeSingle();
-      if(current!==ticket)return;
-      if(saved.error){feedback.textContent="Unable to load your reflection. Refresh before editing.";return;}
-      entry.value=saved.data?.content?.reflection||"";entry.disabled=false;entry.oninput=()=>{dirty=true};
-      btn(paper,"Save private reflection",async()=>{const value=entry.value,z=await db.from("yb_private_entries").upsert({user_id:user.id,entry_key:key,content:{reflection:value}});if(current!==ticket)return;feedback.textContent=z.error?"Save failed. Please retry.":"Private reflection saved.";if(!z.error&&entry.value===value)dirty=false;});
-      return;
-    }
-    if(page===0){
-      const photo=key==="workbook-warmup"?caption("warmup","Chantel Coates training outdoors beside a waterfall"):key==="workbook-chapter-1"?caption("identity","Chantel Coates in fighting gloves"):key==="workbook-round-5"?caption("championship","Chantel Coates celebrating with her championship belts","CatsEye Photography · Cat Tamra Gross"):null;
-      if(photo)paper.append(photo);
-    }
-    for(const raw of pages[page]){
-      const line=raw.trim(),m=line.match(/^(#{1,3}) (.*)$/);
-      const p=make(m?(m[1].length===1?"h3":"h4"):"p",m?"book-section-heading":line==="[writing line]"?"book-writing-line":"");
-      if(line==="[writing line]")p.textContent=" ";else inline(p,m?m[2]:line);paper.append(p);
-    }
+  const stage=make("div","flip-stage");shell.append(stage);
+  const nav=make("nav","book-navigation"),prev=make("button","","‹ Previous"),loc=make("span","book-location"),next=make("button","","Next ›");prev.type=next.type="button";loc.setAttribute("aria-live","polite");nav.append(prev,loc,next);shell.append(nav);
+  let pages=[],index=0,spread=false,font=18,opened=false,oldOverflow="",timer,gesture=null;
+  const readerUser=user.id, entries=new Map();
+  const titleFor=i=>chapters[i].row.title.replace(/^Workbook — /,"");
+  function sheet(chapter,num){
+    const p=make("article","book-paper");p.style.setProperty("--book-font",font+"px");
+    const title=chapter<0?"YOU’RE BECOMING":chapter>=chapters.length?"ABOUT THE AUTHOR":titleFor(chapter);
+    p.append(make("small","book-kicker",title));
+    const body=make("div","flip-body"),foot=make("p","flip-number",String(num||" "));p.append(body,foot);return {p,body};
   }
-  await render();
+  // Parse inline emphasis once; word tokens preserve the full wording during reflow.
+  function words(line){
+    let result=[];for(const part of line.split(/(\*\*[^*]+\*\*)/g)){
+      const strong=part.startsWith("**")&&part.endsWith("**");
+      for(const value of (strong?part.slice(2,-2):part).match(/\S+\s*|\s+/g)||[])result.push({value,strong});
+    }return result;
+  }
+  function block(item){
+    const p=make(item.tag,item.cls||"");
+    if(item.cls==="book-writing-line")p.textContent=" ";
+    else for(const w of item.words){p.append(w.strong?make("strong","",w.value):document.createTextNode(w.value));}
+    return p;
+  }
+  function photoFor(key){return key==="workbook-warmup"?["warmup","Chantel Coates training outdoors beside a waterfall"]:key==="workbook-chapter-1"?["identity","Chantel Coates in fighting gloves"]:key==="workbook-round-5"?["championship","Chantel Coates celebrating with her championship belts","CatsEye Photography · Cat Tamra Gross"]:null;}
+  function paginate(){
+    const old=pages[index],same=old?pages.filter(p=>p.chapter===old.chapter&&p.kind==="text"):[],fraction=old?.kind==="text"?Math.max(0,same.indexOf(old))/Math.max(1,same.length):0;
+    stage.replaceChildren();spread=stage.clientWidth>=850;stage.classList.toggle("spread",spread);
+    const test=sheet(0,0);test.p.classList.add("flip-measure");test.p.style.width=Math.min(550,stage.clientWidth/(spread?2:1))+"px";stage.append(test.p);
+    pages=[{chapter:-1,kind:"cover"}];
+    for(let i=0;i<chapters.length;i++){
+      const {row,key}=chapters[i],photo=photoFor(key);
+      if(photo&&art[photo[0]])pages.push({chapter:i,kind:"photo",photo});
+      test.p.firstChild.textContent=titleFor(i);
+      let items=[],offset=0;
+      const flush=()=>{if(items.length){pages.push({chapter:i,kind:"text",items,offset:offset++});items=[];test.body.replaceChildren();}};
+      const fits=()=>test.body.scrollHeight<=test.body.clientHeight+1;
+      const add=item=>{const n=block(item);test.body.append(n);if(fits()){items.push(item);return true;}n.remove();return false;};
+      const lines=(row.body||"").split("\n").map(s=>s.trim()).filter(Boolean);
+      for(const line of lines){
+        const m=line.match(/^(#{1,3}) (.*)$/),item={tag:m?(m[1].length===1?"h3":"h4"):"p",cls:m?"book-section-heading":line==="[writing line]"?"book-writing-line":"",words:words(m?m[2]:line)};
+        if(add(item))continue;
+        if(items.length){flush();if(add(item))continue;}
+        // Large paragraphs or headings are split at the largest measured fitting word boundary.
+        let rest=item.words.slice();
+        while(rest.length){
+          let lo=1,hi=rest.length,best=0;
+          while(lo<=hi){const mid=(lo+hi)>>1,n=block({...item,words:rest.slice(0,mid)});test.body.append(n);const ok=fits();n.remove();if(ok){best=mid;lo=mid+1;}else hi=mid-1;}
+          const count=Math.max(1,best),part={...item,words:rest.slice(0,count)};
+          if(!add(part)){items.push(part);test.body.append(block(part));}
+          rest=rest.slice(count);if(rest.length)flush();
+        }
+        if(!item.words.length&&item.cls==="book-writing-line"){items.push(item);test.body.append(block(item));}
+      }
+      flush();pages.push({chapter:i,kind:"reflection",key});
+    }
+    pages.push({chapter:chapters.length,kind:"author"});test.p.remove();
+    if(old){const candidates=pages.map((p,i)=>({p,i})).filter(x=>x.p.chapter===old.chapter&&x.p.kind===old.kind);index=candidates.length?candidates[Math.min(candidates.length-1,Math.floor(fraction*candidates.length))].i:Math.max(0,pages.findIndex(p=>p.chapter===old.chapter));}
+    else index=0;
+    render(0);
+  }
+  function state(key){
+    if(!entries.has(key)){
+      const s={value:"",saved:"",loaded:false,saving:false,error:"",callbacks:new Set()};entries.set(key,s);
+      (async()=>{try{const z=await db.from("yb_private_entries").select("content").eq("user_id",readerUser).eq("entry_key",key).maybeSingle();if(z.error)throw z.error;s.value=s.saved=z.data?.content?.reflection||"";s.loaded=true;}catch(e){s.error="Unable to load your reflection. Close and reopen to retry.";}for(const f of s.callbacks)f();})();}
+    return entries.get(key);
+  }
+  function reflection(body,page){
+    body.classList.add("flip-reflection");
+    body.append(make("h2","book-title","My private reflection"));
+    const entry=field(body,"Write your thoughts here","","textarea"),feedback=make("p","book-feedback"),save=make("button","book-primary","Save private reflection");
+    feedback.setAttribute("role","status");save.type="button";body.append(feedback,save);
+    const s=state(page.key);
+    function sync(){if(!entry.isConnected){s.callbacks.delete(sync);return;}if(entry.value!==s.value)entry.value=s.value;entry.disabled=!s.loaded;save.disabled=!s.loaded||s.saving;feedback.textContent=s.error||(s.saving?"Saving…":!s.loaded?"Loading your reflection…":s.value!==s.saved?"Unsaved changes":s.saved?"Private reflection saved.":"Only visible in your account.");}
+    s.callbacks.add(sync);entry.oninput=()=>{s.value=entry.value;s.error="";sync();};
+    save.onclick=async()=>{if(!s.loaded||s.saving)return;const value=s.value;s.saving=true;s.error="";sync();try{const z=await db.from("yb_private_entries").upsert({user_id:readerUser,entry_key:page.key,content:{reflection:value}});if(z.error)throw z.error;s.saved=value;}catch(e){s.error="Save failed. Please retry.";}finally{s.saving=false;for(const f of s.callbacks)f();}};
+    return sync;
+  }
+  function render(direction){
+    for(const s of entries.values())s.callbacks.clear();
+    stage.replaceChildren();
+    const count=spread&&index>0?2:1, visible=pages.slice(index,index+count);
+    for(const [n,page] of visible.entries()){
+      const {p,body}=sheet(page.chapter,index+n+1);if(direction)p.classList.add(direction>0?"flip-forward":"flip-back");
+      let sync;
+      if(page.kind==="cover"||page.kind==="photo"||page.kind==="author"){
+        body.classList.add("flip-photo");body.style.display="flex";body.style.flexDirection="column";
+        if(page.kind==="cover"){const f=caption("cover","You're Becoming: The Process of Becoming a Champion by Chantel Coates");if(f)body.append(f);else body.append(make("h2","book-title","You're Becoming"),make("p","","The Process of Becoming a Champion"));}
+        if(page.kind==="photo"){const f=caption(...page.photo);if(f)body.append(f);}
+        if(page.kind==="author"){body.append(make("h2","book-title","Chantel Coates"));const f=caption("author","Chantel Coates, present-day portrait");if(f)body.append(f);}
+      }else if(page.kind==="reflection"){sync=reflection(body,page);}
+      else for(const item of page.items)body.append(block(item));
+      stage.append(p);if(sync)sync();
+    }
+    stage.classList.toggle("spread",spread&&index>0);
+    select.value=String(pages[index]?.chapter??-1);prev.disabled=index===0;next.disabled=index+visible.length>=pages.length;
+    loc.textContent="Page"+(visible.length>1?"s ":" ")+(index+1)+(visible.length>1?"–"+(index+visible.length):"")+" of "+pages.length;
+  }
+  function canLeave(){
+    if([...entries.values()].some(s=>s.saving)){alert("Please wait for your reflection to finish saving.");return false;}
+    const dirty=[...entries.values()].filter(s=>s.value!==s.saved);
+    if(dirty.length&&!confirm("Leave without saving your private reflection?"))return false;
+    for(const s of dirty){s.value=s.saved;s.error="";}return true;
+  }
+  function go(i){if(i<0||i>=pages.length||!canLeave()){select.value=String(pages[index]?.chapter??-1);return;}const direction=Math.sign(i-index);index=i;render(direction);}
+  function advance(){go(index+(spread&&index>0?2:1));}
+  function back(){go(index>1&&spread?Math.max(1,index-2):Math.max(0,index-1));}
+  next.onclick=advance;prev.onclick=back;select.onchange=()=>go(pages.findIndex(p=>p.chapter===Number(select.value)));
+  small.onclick=()=>{font=Math.max(15,font-1);paginate();};large.onclick=()=>{font=Math.min(25,font+1);paginate();};
+  function reflow(){clearTimeout(timer);timer=setTimeout(()=>{if(opened&&document.activeElement?.tagName!=="TEXTAREA")paginate();},160);}
+  function keys(e){if(!opened||["TEXTAREA","INPUT","SELECT"].includes(e.target.tagName))return;if(e.key==="ArrowRight"){e.preventDefault();advance();}if(e.key==="ArrowLeft"){e.preventDefault();back();}if(e.key==="Escape")closeBook();}
+  stage.addEventListener("touchstart",e=>{gesture=e.target.closest("textarea,input,button,select,label")?null:{x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+  stage.addEventListener("touchend",e=>{if(!gesture)return;const t=e.changedTouches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;gesture=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){if(dx<0&&!next.disabled)advance();if(dx>0&&!prev.disabled)back();}},{passive:true});
+  stage.addEventListener("touchcancel",()=>{gesture=null;},{passive:true});
+  function closeBook(){if(!canLeave())return;opened=false;shell.hidden=true;document.body.style.overflow=oldOverflow;window.removeEventListener("resize",reflow);document.removeEventListener("keydown",keys);open.focus();}
+  close.onclick=closeBook;
+  open.onclick=()=>{if(opened)return;oldOverflow=document.body.style.overflow;document.body.style.overflow="hidden";shell.hidden=false;opened=true;paginate();if(index===0)go(1);window.addEventListener("resize",reflow);document.addEventListener("keydown",keys);close.focus();};
 }
-
-
+ 
 async function loadPublished(){const root=el("published");root.replaceChildren();for(const table of ["yb_lessons","yb_events"]){const a=await db.from(table).select("*").eq("published",true);if(a.error){root.append("Unable to load "+table+".");continue}for(const x of a.data){if(table==="yb_lessons"&&(x.title==="Chapter One — Identity"||workbookTitles.includes(x.title)||artworkTitles.includes(x.title)))continue;if(x.event_date){eventsByDate[x.event_date]=x.title;drawCalendar()}const h=document.createElement("h3"),p=document.createElement("p");h.textContent=x.title;p.textContent=[x.event_date,x.body||x.details].filter(Boolean).join(" — ");root.append(h,p);if(x.teaching_url){try{const u=new URL(x.teaching_url);if(u.protocol==="https:"){const l=document.createElement("a");l.href=u.href;l.textContent="Watch featured video";l.rel="noopener noreferrer";root.append(l)}}catch{}}}}}enter().catch(()=>status("Unable to load account. Please try again."));</script></html>
