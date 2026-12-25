@@ -75,7 +75,8 @@ const plannerLabels=["Monthly goals and vision","Important dates and appointment
 async function loadPlannerStudio(role){const root=el("plannerstudioitems");root.replaceChildren();const edit=role==="admin"||role==="planner_editor";const a=await db.from("yb_planner_templates").select("*").order("created_at",{ascending:false});if(a.error){root.textContent="Unable to load planner library.";return}function editor(x){const panel=document.createElement("section");root.append(panel);const title=field(panel,"Template title",x?.title||"");const body=field(panel,"Planner content and activities",x?.body||"","textarea");const color=field(panel,"Accent color",x?.color||"#344b3e","color");const url=field(panel,"Download link (HTTPS)",x?.download_url||"","url");const note=document.createElement("p");panel.append(note);const published=role==="admin"?field(panel,"Published",x?.published||false,"checkbox"):null;btn(panel,x?"Save changes":"Create draft",async()=>{if(!title.value.trim()){note.textContent="Enter a title.";return}if(url.value&&!/^https:\/\//i.test(url.value)){note.textContent="Use an HTTPS link.";return}const v={title:title.value.trim(),body:body.value,color:color.value,download_url:url.value,published:published?published.checked:false};const z=x?await db.from("yb_planner_templates").update(v).eq("id",x.id).select("id"):await db.from("yb_planner_templates").insert(v).select("id");if(z.error||!z.data?.length){note.textContent="Save failed or access denied.";return}await loadPlannerStudio(role)});}if(edit){const h=document.createElement("h3");h.textContent=role==="admin"?"Planner approval and editing":"Planning and Operations Lead · Planner Editor";root.append(h);editor(null)}for(const x of a.data){const panel=document.createElement("section"),h=document.createElement("h3"),p=document.createElement("p");h.textContent=x.title+(x.published?"":" · Draft");h.style.color=/^#[0-9a-f]{6}$/i.test(x.color)?x.color:"#344b3e";p.textContent=x.body;p.style.whiteSpace="pre-wrap";panel.append(h,p);root.append(panel);if(/^https:\/\//i.test(x.download_url)){const l=document.createElement("a");l.href=x.download_url;l.textContent="Download planner";l.rel="noopener noreferrer";panel.append(l)}if(role==="admin"||(role==="planner_editor"&&x.creator===user.id&&!x.published))editor(x)}if(!a.data.length&&!edit)root.textContent="Planner templates coming soon."}
 const workbookTitles=["Workbook — Warm-up: Understanding My Why","Workbook — Round 1: Creation","Workbook — Round 2: Redemption","Workbook — Round 3: Maturity","Workbook — Round 4: Application","Workbook — Round 5: The Championship Round","Workbook — Training Resources"];
 const workbookKeys=["workbook-warmup","workbook-chapter-1","workbook-round-2","workbook-round-3","workbook-round-4","workbook-round-5","workbook-resources"];
-const artworkTitles=["cover","warmup","identity","championship","author"].map(v=>"Workbook artwork — "+v);
+const artworkTitles=["cover","warmup","identity","championship","author","sketch-warmup","sketch-identity","sketch-prayer","sketch-championship"].map(v=>"Workbook artwork — "+v);
+const workbookDisplayArt=["cover","sketch-warmup","sketch-identity","sketch-prayer","sketch-championship"].map(v=>"Workbook artwork — "+v);
 async function loadWorkbook(){
   const root=el("chapterroot"), a=await db.from("yb_lessons").select("id,title,body,published").in("title",[...workbookTitles,"Chapter One — Identity"]);
   root.replaceChildren();
@@ -86,7 +87,7 @@ async function loadWorkbook(){
   const draft=rows.some(x=>!x.row.published);
   const art={};
   if(draft){
-    const result=await db.from("yb_lessons").select("title,body").in("title",artworkTitles);
+    const result=await db.from("yb_lessons").select("title,body").in("title",workbookDisplayArt);
     if(!result.error) for(const item of result.data||[]){
       if(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(item.body))art[item.title.slice("Workbook artwork — ".length)]=item.body;
     }
@@ -187,7 +188,7 @@ async function loadWorkbook(){
     else for(const w of item.words){if(interactive&&w.id){const word=make(w.strong?"strong":"span","",w.value);word.dataset.highlightId=w.id;if(highlighted.has(w.id))word.classList.add("saved-highlight");p.append(word);}else p.append(w.strong?make("strong","",w.value):document.createTextNode(w.value));}
     return p;
   }
-  function photoFor(key){return key==="workbook-warmup"?["warmup","Chantel Coates training outdoors beside a waterfall"]:key==="workbook-chapter-1"?["identity","Chantel Coates in fighting gloves"]:key==="workbook-round-5"?["championship","Chantel Coates celebrating with her championship belts","CatsEye Photography · Cat Tamra Gross"]:null;}
+  function photoFor(key){return key==="workbook-warmup"?["sketch-warmup","Pencil drawing of Chantel Coates training outdoors beside a waterfall"]:key==="workbook-chapter-1"?["sketch-identity","Pencil drawing of Chantel Coates in fighting gloves"]:key==="workbook-round-3"?["sketch-prayer","Pencil drawing of Chantel Coates in a prayerful pose"]:key==="workbook-round-5"?["sketch-championship","Pencil drawing of Chantel Coates celebrating with her championship belts","Based on photo by CatsEye Photography · Cat Tamra Gross"]:null;}
   function paginate(){
     const old=pages[index],same=old?pages.filter(p=>p.chapter===old.chapter&&p.kind==="text"):[],fraction=old?.kind==="text"?Math.max(0,same.indexOf(old))/Math.max(1,same.length):0;
     stage.replaceChildren();spread=stage.clientWidth>=850;stage.classList.toggle("spread",spread);
@@ -255,7 +256,7 @@ async function loadWorkbook(){
         body.classList.add("flip-photo");body.style.display="flex";body.style.flexDirection="column";
         if(page.kind==="cover"){const f=caption("cover","You're Becoming: The Process of Becoming a Champion by Chantel Coates");if(f)body.append(f);else body.append(make("h2","book-title","You're Becoming"),make("p","","The Process of Becoming a Champion"));}
         if(page.kind==="photo"){const f=caption(...page.photo);if(f)body.append(f);}
-        if(page.kind==="author"){body.append(make("h2","book-title","Chantel Coates"));const f=caption("author","Chantel Coates, present-day portrait");if(f)body.append(f);}
+        if(page.kind==="author"){body.append(make("h2","book-title","Chantel Coates"));}
       }else if(page.kind==="reflection"){sync=reflection(body,page);}
       else for(const item of page.items)body.append(block(item,true));
       stage.append(p);if(sync)sync();
