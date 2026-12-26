@@ -65,6 +65,29 @@
 .flip-body .saved-highlight{background:#f6df82;color:inherit;border-radius:2px}
 .flip-stage.highlight-mode .flip-body:not(.flip-reflection){cursor:crosshair}
 @media(max-width:430px){.flip-tools{flex-wrap:wrap;gap:4px}.flip-tools button,.flip-tools select{padding:6px 7px;font-size:12px}.flip-tools .flip-tool-status{flex-basis:100%;height:28px}}
+
+/* Interactive exercises are measured in the same flipbook pagination as the text. */
+.flip-answer-bar{flex:none;display:flex;align-items:center;gap:8px;width:min(100%,1100px);align-self:center;color:#685b46;font:12px/1.3 system-ui}
+.flip-answer-bar button{flex:none;font:600 12px system-ui;padding:6px 10px}
+.flip-answer-bar span{flex:1;min-width:0}
+.flip-body.flip-exercise-page{overflow-y:auto;overscroll-behavior:contain}
+.wb-exercise{border:1px solid #ded0b5;background:#fcf8ed;border-radius:8px;margin:0 0 .75em;padding:11px 12px;color:var(--book-ink);overflow-wrap:anywhere}
+.wb-exercise .wb-prompt{font:600 1em/1.4 Georgia,serif;margin:0 0 8px;color:#4d3b26}
+.wb-exercise .wb-field-label{display:block;margin:0 0 5px;font:600 12px/1.3 system-ui,sans-serif;color:#64543c}
+.wb-exercise .wb-input{width:100%;background:#fffdf9;border:1px solid #c8b99c;border-radius:5px;padding:8px;color:#30271e;font:16px/1.4 system-ui;min-width:0}
+.wb-exercise textarea.wb-input{display:block;min-height:0;resize:vertical;max-height:180px;background:#fffdf9}
+.wb-exercise .wb-score-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wb-exercise .wb-score-grid button{font:700 16px/1 system-ui;min-height:40px;padding:8px 0;min-width:0}
+.wb-exercise .wb-score-grid button[aria-pressed=true]{background:#3e5145;color:white;border-color:#3e5145}
+.wb-exercise .wb-score-caption{font:12px/1.3 system-ui;color:#77674f;margin:7px 0 0}
+.wb-exercise .wb-score-total{font:700 24px/1.3 Georgia,serif;color:#3e5145;margin:0 0 6px}
+.wb-exercise .wb-table-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:5px}
+.wb-exercise .wb-table-grid label,.wb-exercise .wb-label{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0;font:600 12px/1.3 system-ui}
+.wb-exercise .wb-check-label{display:flex;align-items:center;gap:9px;margin:0 0 8px;font:600 14px/1.4 system-ui}
+.wb-exercise input[type=checkbox]{width:20px;height:20px;accent-color:#3e5145}
+.wb-exercise input:focus-visible,.wb-exercise textarea:focus-visible,.wb-exercise select:focus-visible,.wb-exercise button:focus-visible{outline:2px solid #987941;outline-offset:2px}
+.wb-exercise button:disabled,.wb-exercise input:disabled,.wb-exercise textarea:disabled,.wb-exercise select:disabled{opacity:.55}
+@media(max-width:460px){.wb-exercise{padding:9px}.wb-exercise .wb-table-grid{grid-template-columns:1fr;gap:6px}.wb-exercise .wb-score-grid{gap:4px}.flip-answer-bar{font-size:11px}}
 </style><main><header><small>THE GATHERING PLACE • 2027</small><h1>You're Becoming</h1><p>Same God. Stronger You. Brighter Tomorrows.</p></header><section id="login"><h2>Member &amp; reviewer sign-in</h2><p>Invitation-only access. Reviewers may request a sign-in link using their approved email.</p><form id="signin"><label>Email <input id="email" type="email" required autocomplete="username"></label><label>Password <input id="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form><button id="magic">Email me a sign-in link</button><p>Use the email approved by your ministry administrator.</p></section><p id="status" role="status"></p><div id="portal" hidden><button id="logout">Sign out</button><section id="registration"><h2>Membership registration</h2><p>December preview is free. January–April membership is $15, retreat included.</p><form id="regform"><label>Full name <input id="fullname" required maxlength="120"></label><label><input type="checkbox" id="book"> Optional physical planner ($5)</label><label><input type="checkbox" id="retreat"> Interested in attending the retreat</label><p id="total">$15 total</p><button>Submit registration</button></form><p id="regstatus"></p><p>Payment instructions coming soon. No payment is collected here.</p></section><section id="admin" hidden><h2>Administrator · assignment progress</h2><button id="refresh">Refresh progress</button><pre id="report" style="white-space:pre-wrap"></pre><h3>Approved invitations</h3><form id="inviteform"><label>Email <input id="inviteemail" type="email" required></label><button>Approve email</button></form><button id="loadinvites">View approved emails</button><div id="invitelist"></div><button id="invitecopy">Copy invitation message</button><p><small>Approval does not send email. Copy the invitation and send it to the approved member.</small></p><h3>Private workbook reviews</h3><p>Reviewers can read the draft and submit feedback. They cannot edit the manuscript or access membership records.</p><form id="reviewinviteform"><label>Reviewer email <input id="reviewinviteemail" type="email" required></label><button>Approve reviewer</button></form><button id="loadreviewers">View reviewer access and feedback</button><div id="reviewlist"></div><div id="reviewfeedbacklist"></div><h3>Members · payments · book orders</h3><button id="registrations">Load registrations</button><div id="reglist"></div><h3>Lessons</h3><button id="lessons">Load lessons</button><div id="lessonlist"></div><h3>Events</h3><button id="events">Load events</button><div id="eventlist"></div></section><section><h2>Start Here</h2><p>Meet the founder, discover our mission and learn how to participate in the You're Becoming experience.</p><p>Introduction video coming soon.</p></section><section id="plannerstudio"><h2>Planner Library</h2><div id="plannerstudioitems"></div></section><section id="workbook"><small>YOU’RE BECOMING · WORKBOOK</small><h2>My Workbook</h2><p>Discover who you are. Develop what is within you. Live from that understanding.</p><div id="chapterroot">Chapter materials coming soon.</div></section><section id="reviewoverall" hidden><h2>Overall workbook evaluation</h2><p>Please complete your review by January 3, 2027. Your feedback will be shared with Chantel only. Consider the message, flow, biblical grounding, illustrations, design, and what could be improved before publication.</p><form id="reviewoverallform"><label>Overall feedback<textarea id="reviewoveralltext" required maxlength="10000" placeholder="What worked well? What would you change?"></textarea></label><button id="reviewoverallsave" type="submit">Save overall evaluation</button></form><p id="reviewoverallstatus" role="status"></p></section><section><h2>Conversations on Becoming</h2><p>Interviews with local female leaders connect the workbook to real-life leadership and personal development.</p><p>First featured interview: January 23 gathering. Recording coming soon.</p></section><section><small>JANUARY • BEYOND THE LABELS</small><h2>My development journey</h2><p>Grounded in God-given identity.</p><p>Recognize your value. Renew your mind. Practice the truth. Add value to others.</p><label for="cycle">Choose your learning cycle</label><select id="cycle"><option value="0">January 9 · Launch and orientation</option><option value="1">January 10–23 · Independent development</option></select><h3 id="objective"></h3><p id="meeting"></p><progress id="progress" max="6" value="0"></progress><p id="count" aria-live="polite"></p></section><section><h2>My assignments</h2><div id="tasks"></div><p id="reading"></p><aside>Featured leadership interview: Beyond the Labels. Guest and recording to be announced. Complete the assigned workbook material and connect the interview to biblical identity.</aside><h3>Reflect</h3><label id="question" for="reflection"></label><textarea id="reflection"></textarea><h3>Apply</h3><p id="practice"></p><label for="action">My practical step</label><textarea id="action"></textarea><h3>Evaluate</h3><label for="growth">What did I learn, practice or recognize?</label><textarea id="growth"></textarea></section><section><h2>My weekly planner</h2><label for="plan">Priorities and time for study</label><textarea id="plan"></textarea><button id="save">Save my progress and private entries</button> <button id="export">Export my entry</button></section><section><h2>My personal planner</h2><div class="calendarbar"><button id="prevmonth" aria-label="Previous month">‹</button><h3 id="monthtitle"></h3><button id="nextmonth" aria-label="Next month">›</button></div><div id="calendar" class="calendar"></div><p><small>Pink outline: ministry event. Select a day to open its private planner.</small></p><label>Planner date <input id="plannerdate" type="date"></label><h3>Weekly habit tracker</h3><p id="weektitle"></p><div id="habitgrid" class="habitgrid"></div><p id="habitstatus" role="status"></p><button id="habitsave">Save weekly habits</button><div id="plannerfields"></div><button id="plannersave">Save private planner</button><p id="plannerstatus" role="status"></p></section><section><h2>Published lessons and events</h2><div id="published"></div></section></div><footer>Small steps. Big purpose.</footer></main><script type="module">import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm";const db=createClient("https://ucudchsbuzfvbnntrdto.supabase.co","sb_publishable_JQ9INrATqGKrrgW_7TZBHQ_RXUQBHiv");const cycles=[{objective:"Recognize the difference between who I am and what I do.",meeting:"January 9 — Brunch, welcome video, Tamika’s website demonstration, workbook introduction, discussion and game",reading:"Foundational scripture: Genesis 1:26–27; Romans 8:14–17; James 1:22–25",question:"What labels have shaped how I see myself?",practice:"Identify three labels and examine them in light of scripture."},{objective:"Practice making decisions grounded in biblical identity.",meeting:"January 23 — Zoom discussion of the featured leadership interview and workbook",reading:"Assigned Bible reading: Genesis 1–3; Romans 8; James 1:19–27",question:"How does my understanding of identity influence my decisions?",practice:"Recognize when you seek unnecessary approval. Practice responding according to biblical truth and intentionally invest in one neglected area of your life."}];const names=["Read the Word","Watch the assigned video","Reflect","Put it into practice","Prepare for discussion","Evaluate growth"];const state=cycles.map(()=>({checks:names.map(()=>false),reflection:"",action:"",growth:"",plan:""}));const el=id=>document.getElementById(id);let current=0;function progress(){const n=state[current].checks.filter(Boolean).length;el("progress").value=n;el("count").textContent=n+" of 6 activities completed";}function render(){const c=cycles[current],s=state[current];for(const k of ["objective","meeting","reading","question","practice"])el(k).textContent=c[k];el("tasks").replaceChildren();names.forEach((name,i)=>{const label=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.checked=s.checks[i];input.onchange=()=>{s.checks[i]=input.checked;progress()};label.append(input," "+name);el("tasks").append(label)});for(const k of ["reflection","action","growth","plan"])el(k).value=s[k];progress()}for(const k of ["reflection","action","growth","plan"])el(k).oninput=()=>state[current][k]=el(k).value;el("cycle").onchange=()=>{current=Number(el("cycle").value);render()};el("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({cycle:cycles[current],entry:state[current]},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="development-entry.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();let user=null, reviewer=false;const status=t=>el("status").textContent=t;const key=i=>"2027-01-"+i;async function load(){const [a,b]=await Promise.all([db.from("yb_progress").select("cycle,task,completed").eq("user_id",user.id),db.from("yb_private_entries").select("entry_key,content").eq("user_id",user.id)]);if(a.error||b.error)throw Error("Unable to load saved entries.");for(let i=0;i<state.length;i++){const s=state[i];s.checks=names.map(n=>a.data.some(x=>x.cycle===key(i)&&x.task===n&&x.completed));const v=b.data.find(x=>x.entry_key===key(i))?.content||{};for(const k of ["reflection","action","growth","plan"])s[k]=typeof v[k]==="string"?v[k]:""}render()}async function enter(){const {data,error}=await db.auth.getUser();if(error||!data.user)return;user=data.user;let m=await db.from("yb_members").select("role,active").eq("user_id",user.id).maybeSingle();if(!m.error&&!m.data?.active){const invitation=await db.from("yb_workbook_reviewers").select("email,active").eq("email",(user.email||"").toLowerCase()).eq("active",true).maybeSingle();if(!invitation.error&&invitation.data){await enterReviewer();return;}}if(!m.error&&!m.data){const claim=await db.from("yb_members").insert({user_id:user.id,role:"member",active:true});if(!claim.error)m=await db.from("yb_members").select("role,active").eq("user_id",user.id).maybeSingle()}if(m.error||!m.data?.active){await db.auth.signOut();user=null;status("This account has not been invited.");return}await load();el("login").hidden=true;el("portal").hidden=false;el("admin").hidden=m.data.role!=="admin";el("registration").hidden=m.data.role==="admin";el("reviewoverall").hidden=true;status("Signed in. Use Save to keep your changes.");await loadRegistration();await loadPlanner();await loadHabits();await loadPublished();await loadWorkbook();await loadPlannerStudio(m.data.role)}el("signin").onsubmit=async e=>{e.preventDefault();try{const a=await db.auth.signInWithPassword({email:el("email").value,password:el("password").value});el("password").value="";if(a.error)throw Error("Sign-in failed. Check your credentials.");await enter()}catch(e){status(e.message)}};el("save").onclick=async()=>{if(!user)return;el("save").disabled=true;try{const i=current,s=state[i],uid=user.id;const a=await db.from("yb_progress").upsert(names.map((n,j)=>({user_id:uid,cycle:key(i),task:n,completed:s.checks[j],updated_at:new Date().toISOString()})));if(a.error)throw a.error;const b=await db.from("yb_private_entries").upsert({user_id:uid,entry_key:key(i),content:{reflection:s.reflection,action:s.action,growth:s.growth,plan:s.plan}});if(b.error)throw b.error;status("Progress and private entries saved.")}catch(e){status("Save incomplete. Please retry.")}finally{el("save").disabled=false}};el("refresh").onclick=async()=>{const a=await db.from("yb_progress").select("user_id,cycle,task,completed");if(a.error){status("Unable to load report.");return}const totals={};for(const x of a.data){const k=x.user_id+" / "+x.cycle;totals[k]=(totals[k]||0)+(x.completed?1:0)}el("report").textContent=Object.entries(totals).map(([k,v])=>k+": "+v+"/6").join("\n")||"No recorded progress yet."};el("logout").onclick=async()=>{const a=await db.auth.signOut();if(a.error){status("Sign-out failed.");return}location.reload()};function field(parent,label,value,type="text"){const l=document.createElement("label"),i=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")i.type=type;if(type==="checkbox")i.checked=!!value;else i.value=value??"";l.append(label+" ",i);parent.append(l);return i}function btn(parent,label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){status("Operation failed. Please retry.")}finally{b.disabled=false}};parent.append(b)}async function listEditor(table,target,fields,allowNew){const request=db.from(table).select("*");const a=await (table==="yb_lessons"?request.not("title","like","Workbook artwork — %"):request);if(a.error)throw a.error;const root=el(target);root.replaceChildren();function editor(row){const box=document.createElement("section");root.append(box);const inputs=fields.map(([k,label,type])=>[k,field(box,label,row[k],type),type]);btn(box,"Save",async()=>{const values=Object.fromEntries(inputs.map(([k,i,t])=>[k,t==="checkbox"?i.checked:(t==="date"&&!i.value?null:i.value)]));const id=table==="yb_registrations"?"user_id":"id";const q=row[id]?db.from(table).update(values).eq(id,row[id]).select(id):db.from(table).insert(values).select(id);const z=await q;if(z.error||!z.data?.length)throw Error("Save failed");status("Saved.");await listEditor(table,target,fields,allowNew)})}a.data.forEach(editor);if(allowNew)btn(root,"Add new",()=>editor({}));if(!a.data.length&&!allowNew)root.textContent="No registrations yet."}el("registrations").onclick=()=>listEditor("yb_registrations","reglist",[["display_name","Member name"],["payment_status","Payment status (pending, verified, waived)"],["book_order","Physical planner ordered","checkbox"],["book_fulfilled","Planner delivered","checkbox"],["retreat_rsvp","Retreat RSVP","checkbox"]],false).catch(()=>status("Unable to load registrations."));el("lessons").onclick=()=>listEditor("yb_lessons","lessonlist",[["title","Lesson title"],["body","Lesson content","textarea"],["teaching_url","Featured video link","url"],["published","Published","checkbox"]],true).catch(()=>status("Unable to load lessons."));el("events").onclick=()=>listEditor("yb_events","eventlist",[["title","Event title"],["event_date","Date","date"],["details","Details","textarea"],["published","Published","checkbox"]],true).catch(()=>status("Unable to load events."));el("magic").onclick=async()=>{const email=el("email").value.trim();if(!email||!el("email").checkValidity()){status("Enter your invited email.");return}const a=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});status(a.error?"Unable to request a sign-in link.":"If delivery succeeds, check your inbox and spam folder for the sign-in link. Portal access requires approval.")};
 el("book").onchange=()=>el("total").textContent=el("book").checked?"$20 total":"$15 total";
 async function loadRegistration(){const a=await db.from("yb_registrations").select("*").eq("user_id",user.id).maybeSingle();if(a.error){el("regstatus").textContent="Unable to load registration.";return}if(a.data){el("regform").hidden=true;el("regstatus").textContent="Registration received. Payment status: "+a.data.payment_status+(a.data.book_order?". Physical planner requested.":"")}}
@@ -135,27 +158,79 @@ async function loadWorkbook(){
   const cover=make("article","book-paper book-cover-page");preview.append(cover);
   const coverArt=caption("cover","You're Becoming: The Process of Becoming a Champion by Chantel Coates");
   if(coverArt)cover.append(coverArt);else cover.append(make("small","book-kicker","CHANTEL COATES"),make("h2","book-title","You're Becoming"),make("p","book-subtitle","The Process of Becoming a Champion"));
-  const open=make("button","book-primary","Begin reading");open.type="button";cover.append(open);
+  const open=make("button","book-primary","Begin reading");open.type="button";cover.append(open);cover.append(make("p","wb-score-caption",reviewer?"Try the interactive exercises as you read. Your review feedback is saved separately.":"Tap the ratings, fill in answers and check off activities. Your exercise answers save privately to your account."));
   const shell=make("div","book-reader book-flip");shell.hidden=true;shell.setAttribute("role","dialog");shell.setAttribute("aria-modal","true");shell.setAttribute("aria-label","Workbook flipbook");root.append(shell);
   const bar=make("div","book-toolbar"),close=make("button","","Close"),label=make("label","book-select","Contents"),select=make("select");
   select.setAttribute("aria-label","Choose a workbook chapter");close.type="button";
   const option=(title,value)=>{const o=make("option","",title);o.value=value;select.append(o);};
   option("Cover",-1);chapters.forEach((c,i)=>option(c.row.title.replace(/^Workbook — /,""),i));option("About the author",chapters.length);
+  const jumpOptions=[["Baseline assessment","baseline:1","workbook-warmup"],["Round 1 · Roles & qualities","workbook-chapter-1:role:1","workbook-chapter-1"],["Round 2 · Quality practice","workbook-round-2:quality","workbook-round-2"],["Daily workout tracker","workbook-resources:day:1","workbook-resources"],["Progress assessment","progress:1","workbook-resources"]];
+  const exerciseOptions=make("optgroup","");exerciseOptions.label="Jump to exercises";
+  for(const [title,key,chapter] of jumpOptions)if(chapters.some(x=>x.key===chapter)){const o=make("option","",title);o.value="ex:"+key;exerciseOptions.append(o);}if(exerciseOptions.children.length)select.append(exerciseOptions);
   label.append(select);const sizes=make("div","book-font"),small=make("button","","A−"),large=make("button","","A+");small.type=large.type="button";small.setAttribute("aria-label","Decrease font size");large.setAttribute("aria-label","Increase font size");sizes.append(small,large);bar.append(close,label,sizes);shell.append(bar);
   if(draft)shell.append(make("p","book-draft",reviewer?"Private reviewer preview · Not published":"Private administrator preview · Not published"));
   const toolsBar=make("div","flip-tools"),listen=make("button","","▶ Read aloud"),stop=make("button","","Stop"),speed=make("select"),highlight=make("button","","Highlight"),toolStatus=make("span","flip-tool-status");
   listen.type=stop.type=highlight.type="button";stop.disabled=true;speed.setAttribute("aria-label","Narration playback speed");highlight.setAttribute("aria-pressed","false");toolStatus.setAttribute("role","status");
   for(const rate of [.75,1,1.25,1.5,2]){const o=make("option","",rate+"×");o.value=rate;speed.append(o);}speed.value="1";
   toolsBar.append(listen,stop,speed,highlight,toolStatus);if(reviewer)highlight.hidden=true;shell.append(toolsBar);
+  const answerBar=make("div","flip-answer-bar"),saveAnswersButton=make("button","","Save answers"),answerStatus=make("span","");
+  saveAnswersButton.type="button";saveAnswersButton.hidden=reviewer;answerStatus.setAttribute("role","status");answerStatus.setAttribute("aria-live","polite");answerBar.append(saveAnswersButton,answerStatus);shell.append(answerBar);
   const stage=make("div","flip-stage");shell.append(stage);
   const nav=make("nav","book-navigation"),prev=make("button","","‹ Previous"),loc=make("span","book-location"),next=make("button","","Next ›");prev.type=next.type="button";loc.setAttribute("aria-live","polite");nav.append(prev,loc,next);shell.append(nav);
   let pages=[],index=0,spread=false,font=18,opened=false,oldOverflow="",timer,gesture=null;
   const readerUser=user.id, entries=new Map();
+  const answerPrefix="wb-answer-v1:",answerValues=new Map(),pendingAnswers=new Map();let answersReady=reviewer,answersLoading=false,answerSaveBusy=false,answerSaveError="",answerTimer,lastAnswerSave=false;
   const highlightKey="workbook-highlights-v1";
   let highlighted=new Set(),highlightsLoaded=false,highlightsBusy=false,highlightMode=false,selectedIds=[],speechRun=0,speaking=false,paused=false,utterance=null;
   const synth=window.speechSynthesis;
   const sayStatus=t=>{toolStatus.textContent=t;};
   function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
+  function setAnswerStatus(){
+    if(reviewer){answerStatus.textContent="Reviewer practice only. Exercise answers are not saved; chapter feedback is saved separately.";return;}
+    saveAnswersButton.disabled=answersLoading||answerSaveBusy||(answersReady&&!pendingAnswers.size);
+    saveAnswersButton.textContent=answersReady?"Save answers":"Retry loading";
+    answerStatus.textContent=answerSaveError||(answersLoading?"Loading your private answers…":answerSaveBusy?"Saving answers…":pendingAnswers.size?"Unsaved answers · saving automatically":lastAnswerSave?"All answers saved privately.":"Answers are private and saved automatically.");
+  }
+  async function loadAnswers(){
+    if(reviewer||answersReady||answersLoading)return;
+    answersLoading=true;answerSaveError="";setAnswerStatus();
+    try{
+      const z=await db.from("yb_private_entries").select("entry_key,content").eq("user_id",readerUser).like("entry_key",answerPrefix+"%");
+      if(z.error)throw z.error;
+      for(const x of z.data||[])if(typeof x.entry_key==="string"&&x.entry_key.startsWith(answerPrefix)&&["string","number","boolean"].includes(typeof x.content?.value))answerValues.set(x.entry_key.slice(answerPrefix.length),x.content.value);
+      answersReady=true;
+    }catch(e){answerSaveError="Unable to load your answers. Tap Retry loading.";}
+    finally{answersLoading=false;setAnswerStatus();if(opened)render(0);}
+  }
+  function setAnswer(key,value){
+    if(!answersReady)return;
+    answerValues.set(key,value);
+    paintAnswerSummaries();
+    if(reviewer)return;
+    pendingAnswers.set(key,value);answerSaveError="";setAnswerStatus();
+    clearTimeout(answerTimer);answerTimer=setTimeout(()=>{void flushAnswers();},650);
+  }
+  async function flushAnswers(){
+    if(reviewer||!answersReady||answerSaveBusy||!pendingAnswers.size)return !pendingAnswers.size;
+    clearTimeout(answerTimer);answerSaveBusy=true;answerSaveError="";setAnswerStatus();
+    const snapshot=[...pendingAnswers];
+    try{
+      const payload=snapshot.map(([key,value])=>({user_id:readerUser,entry_key:answerPrefix+key,content:{value}}));
+      const z=await db.from("yb_private_entries").upsert(payload,{onConflict:"user_id,entry_key"}).select("entry_key");
+      if(z.error||z.data?.length!==payload.length)throw Error("Unable to save");
+      for(const [key,value] of snapshot)if(pendingAnswers.get(key)===value)pendingAnswers.delete(key);lastAnswerSave=true;
+    }catch(e){answerSaveError="Answers not saved. Tap Save answers to retry.";}
+    finally{answerSaveBusy=false;setAnswerStatus();}
+    if(pendingAnswers.size&&!answerSaveError){clearTimeout(answerTimer);answerTimer=setTimeout(()=>{void flushAnswers();},200);}
+    return !pendingAnswers.size;
+  }
+  saveAnswersButton.onclick=()=>{if(!answersReady)void loadAnswers();else void flushAnswers();};
+  window.addEventListener("beforeunload",e=>{if(!reviewer&&(pendingAnswers.size||answerSaveBusy)){e.preventDefault();e.returnValue="";}});
+  setAnswerStatus();if(!reviewer)void loadAnswers();
+  function scoreFor(prefix){const values=Array.from({length:6},(_,i)=>answerValues.get(prefix+":"+(i+1))).filter(n=>Number.isInteger(n)&&n>=1&&n<=5);return {count:values.length,total:values.reduce((a,b)=>a+b,0)};}
+  function scoreText(prefix){const value=scoreFor(prefix);return value.count===6?value.total+" / 30":value.count===0?"— / 30":value.total+" / 30 so far · "+value.count+" of 6";}
+  function comparisonText(){const a=scoreFor("baseline"),b=scoreFor("progress");if(a.count!==6||b.count!==6)return "Complete both sets of six ratings to compare your totals.";const change=b.total-a.total;return "Baseline "+a.total+"/30 · New "+b.total+"/30 · Change "+(change>0?"+":"")+change+". Reflect on what changed.";}
+  function paintAnswerSummaries(){for(const n of stage.querySelectorAll("[data-score-summary]"))n.textContent=scoreText(n.dataset.scoreSummary);for(const n of stage.querySelectorAll("[data-score-comparison]"))n.textContent=comparisonText();}
   function paintHighlights(){for(const span of stage.querySelectorAll("[data-highlight-id]"))span.classList.toggle("saved-highlight",highlighted.has(span.dataset.highlightId));}
   async function loadHighlights(){
     highlight.disabled=true;
@@ -181,7 +256,7 @@ async function loadWorkbook(){
   highlight.onclick=()=>{const ids=selectWords();if(ids.length||selectedIds.length){void toggleHighlight(ids.length?ids:selectedIds);return;}highlightMode=!highlightMode;stage.classList.toggle("highlight-mode",highlightMode);highlight.setAttribute("aria-pressed",String(highlightMode));sayStatus(highlightMode?"Tap a paragraph or select words, then tap Highlight.":"Highlight mode off.");};
   stage.addEventListener("click",e=>{if(!highlightMode||selectWords().length)return;const span=e.target.closest("[data-highlight-id]");if(!span)return;const paragraph=span.closest("p,h3,h4");if(paragraph)void toggleHighlight([...paragraph.querySelectorAll("[data-highlight-id]")].map(n=>n.dataset.highlightId));});
   function resetSpeech(){speechRun++;speaking=false;paused=false;utterance=null;if(synth)synth.cancel();listen.textContent="▶ Read aloud";stop.disabled=true;}
-  function readable(){const count=spread&&index>0?2:1;return pages.slice(index,index+count).filter(p=>p.kind==="text").map(p=>p.items.filter(item=>item.cls!=="book-writing-line").map(item=>item.words.map(w=>w.value).join("")).join("\n")).join("\n");}
+  function readable(){const count=spread&&index>0?2:1;return pages.slice(index,index+count).filter(p=>p.kind==="text").map(p=>p.items.filter(item=>item.cls!=="book-writing-line").map(item=>item.exercise?item.spoken||item.prompt||"":item.words.map(w=>w.value).join("")).join("\n")).join("\n");}
   function readVisible(run){
     const text=readable().trim();if(!text){resetSpeech();sayStatus("Turn to a text page to listen.");return;}
     const chunks=text.match(/[\s\S]{1,240}(?:\s|$)|[\s\S]{1,240}/g)||[text];let part=0;
@@ -217,7 +292,80 @@ async function loadWorkbook(){
       for(const value of (strong?part.slice(2,-2):part).match(/\S+\s*|\s+/g)||[])result.push({value,strong});
     }return result;
   }
+  function parseExercises(key,body,baselineStatements){
+    const lines=(body||"").split("\n").map(s=>s.trim()).filter(Boolean),items=[],occurrences=new Map(),fieldOccurrences=new Map();
+    const heading=line=>line.replace(/^#{1,3} /,"");
+    const textItem=line=>{const signature=hash(line),occurrence=occurrences.get(signature)||0;occurrences.set(signature,occurrence+1);const m=line.match(/^(#{1,3}) (.*)$/);return {tag:m?(m[1].length===1?"h3":"h4"):"p",cls:m?"book-section-heading":"",words:words(m?m[2]:line).map((w,n)=>({...w,id:key+":"+signature+":"+occurrence+":"+n}))};};
+    const stable=(type,label)=>{const base=key+":"+type+":"+hash(label),n=fieldOccurrences.get(base)||0;fieldOccurrences.set(base,n+1);return base+":"+n;};
+    const response=(prompt,rows=3,type="response")=>({exercise:"response",field:stable(type,prompt),prompt,rows,spoken:prompt});
+    let ratingNo=0,tableRow=0,dailyNo=0,corner=false,closing=false;
+    for(let i=0;i<lines.length;i++){
+      const line=lines[i],next=lines[i+1]||"";
+      if(/^#{1,3} /.test(line)){corner=/^## Corner Break/.test(line);if(/^# Closing Reflection/.test(line))closing=true;else if(/^#/.test(line)&&!/^# Closing Reflection/.test(line))closing=false;}
+      // Convert the printed statement and its rating line into a single accessible control.
+      if(key==="workbook-warmup"&&/^\d+\.\s/.test(line)&&/My rating:\s*_+/.test(next)){ratingNo++;items.push({exercise:"rating",field:"baseline:"+ratingNo,prompt:line,spoken:line});i++;continue;}
+      if(/^Total:\s*_+\s*\/\s*30\s+Date:\s*_+$/.test(line)){items.push({exercise:"summary",prefix:"baseline",prompt:"Total",date:true,spoken:"Calculate your baseline total out of 30 and record the date."});continue;}
+      // Keep each prompt and its blank lines together; group consecutive lines into a single answer.
+      if(next==="[writing line]"){let count=0;while(lines[i+1]==="[writing line]"){count++;i++;}items.push(response(heading(line),Math.min(4,Math.max(2,count))));continue;}
+      if(line==="[writing line]"){items.push(response("Your response",2));continue;}
+      if(/^\|\s*Role or assignment\s*\|\s*Quality I express\s*\|\s*Another way to express it\s*\|$/.test(line)){
+        tableRow=0;while(i+1<lines.length&&/^\|(?:\s*[-:]*\s*\|){3}\s*$/.test(lines[i+1])){
+          const row=lines[++i];if(row.includes("-"))continue;tableRow++;items.push({exercise:"table",field:key+":role:"+tableRow,prompt:"Role or assignment "+tableRow,spoken:"Enter a role, the quality you express, and another way to express it."});
+        }
+        continue;
+      }
+      if(/^\s*Completed:\s*_+\s+What I noticed:\s*_+\s*$/.test(line)){dailyNo++;items.push({exercise:"daily",field:key+":day:"+dailyNo,prompt:"Day "+dailyNo+" practice",spoken:"Mark completed and enter what you noticed."});continue;}
+      if(key==="workbook-round-2"&&line.startsWith("Choose one quality:")){items.push(textItem(line));items.push({exercise:"choice",field:key+":quality",prompt:"Choose one quality",options:["Love","Patience","Humility","Truthfulness","Self-control"],spoken:"Choose one quality to practice."});continue;}
+      if(key==="workbook-resources"&&/Repeat the six baseline statements.*New total:\s*_+\s*\/\s*30/.test(line)){
+        items.push(textItem(line.replace(/New total:\s*_+\s*\/\s*30\.\s*/,"")));
+        if(baselineStatements.length===6){
+          baselineStatements.forEach((prompt,n)=>items.push({exercise:"rating",field:"progress:"+(n+1),prompt,spoken:prompt}));
+          items.push({exercise:"summary",prefix:"progress",prompt:"New total",comparison:true,spoken:"Compare your new total with your baseline."});
+        }else items.push({exercise:"manualscore",field:key+":new-total",prompt:"New total (out of 30)",spoken:"Record your new total."});
+        continue;
+      }
+      if(/_+/.test(line)&&/^One (?:adjustment|practice) I will carry/.test(line)){items.push(response(line.replace(/\s*_+\s*$/,"").trim(),2,"carry"));continue;}
+      if((corner||closing)&&/\?\s*$/.test(line)&&!/^#/.test(line)){items.push(response(line,3,corner?"corner":"closing"));continue;}
+      items.push(textItem(line));
+    }
+    return items;
+  }
+  const baselineChapter=chapters.find(x=>x.key==="workbook-warmup"),baselineStatements=[];
+  if(baselineChapter){const lines=baselineChapter.row.body.split("\n").map(s=>s.trim()).filter(Boolean);for(let i=0;i<lines.length-1;i++)if(/^\d+\.\s/.test(lines[i])&&/My rating:\s*_+/.test(lines[i+1]))baselineStatements.push(lines[i]);}
+  function exerciseBlock(item,interactive){
+    const box=make("div","wb-exercise"),prompt=make("p","wb-prompt",item.prompt);
+    box.append(prompt);const enabled=interactive&&answersReady;
+    function inputField(parent,title,key,type="text",rows=2){
+      const label=make("label","wb-label"),desc=make("span","wb-field-label",title),input=make(type==="textarea"?"textarea":"input","wb-input");
+      if(type==="textarea"){input.rows=rows;input.maxLength=10000;}else{input.type=type;input.maxLength=1000;}
+      input.setAttribute("aria-label",title);input.disabled=!enabled;input.value=answerValues.get(key)??"";
+      if(type==="number"){input.min="6";input.max="30";input.step="1";}
+      const change=()=>{if(type==="number"){if(input.value==="")setAnswer(key,"");else if(input.validity.valid)setAnswer(key,Number(input.value));}else setAnswer(key,input.value);};
+      input.oninput=change;label.append(desc,input);parent.append(label);return input;
+    }
+    if(item.exercise==="rating"){
+      const group=make("div","wb-score-grid");group.setAttribute("role","group");group.setAttribute("aria-label",item.prompt);
+      const buttons=[];
+      for(let n=1;n<=5;n++){const b=make("button","",String(n));b.type="button";b.disabled=!enabled;b.setAttribute("aria-label",item.prompt+" — "+n+" of 5");b.setAttribute("aria-pressed",String(answerValues.get(item.field)===n));buttons.push(b);b.onclick=()=>{setAnswer(item.field,answerValues.get(item.field)===n?"":n);for(const [i,k] of buttons.entries())k.setAttribute("aria-pressed",String(answerValues.get(item.field)===i+1));};group.append(b);}
+      box.append(group,make("p","wb-score-caption","1 = rarely true · 5 = consistently true"));
+    }else if(item.exercise==="summary"){
+      const total=make("p","wb-score-total",scoreText(item.prefix));total.dataset.scoreSummary=item.prefix;total.setAttribute("aria-live","polite");box.append(total);
+      if(item.date)inputField(box,"Date","baseline:date","date");
+      if(item.comparison){const p=make("p","wb-score-caption",comparisonText());p.dataset.scoreComparison="1";box.append(p);}
+    }else if(item.exercise==="response"){
+      const input=inputField(box,"Your response",item.field,"textarea",item.rows);input.setAttribute("aria-label",item.prompt+" — your response");input.placeholder="Write your answer here…";
+    }else if(item.exercise==="table"){
+      const grid=make("div","wb-table-grid");for(const [i,title] of ["Role or assignment","Quality I express","Another way to express it"].entries())inputField(grid,title,item.field+":"+i,"textarea",2);
+      box.append(grid);
+    }else if(item.exercise==="daily"){
+      const label=make("label","wb-check-label"),check=make("input","");check.type="checkbox";check.disabled=!enabled;check.checked=answerValues.get(item.field+":done")===true;check.onchange=()=>setAnswer(item.field+":done",check.checked);label.append(check,"Completed");box.append(label);inputField(box,"What I noticed",item.field+":notes","textarea",2);
+    }else if(item.exercise==="choice"){
+      const select=make("select","wb-input");select.disabled=!enabled;select.setAttribute("aria-label",item.prompt);const blank=make("option","","Select a quality");blank.value="";select.append(blank);for(const opt of item.options){const n=make("option","",opt);n.value=opt;select.append(n);}select.value=answerValues.get(item.field)||"";select.onchange=()=>setAnswer(item.field,select.value);box.append(select);
+    }else if(item.exercise==="manualscore") inputField(box,"Score (6–30)",item.field,"number");
+    return box;
+  }
   function block(item,interactive=false){
+    if(item.exercise)return exerciseBlock(item,interactive);
     const p=make(item.tag,item.cls||"");
     if(item.cls==="book-writing-line")p.textContent=" ";
     else for(const w of item.words){if(interactive&&w.id){const word=make(w.strong?"strong":"span","",w.value);word.dataset.highlightId=w.id;if(highlighted.has(w.id))word.classList.add("saved-highlight");p.append(word);}else p.append(w.strong?make("strong","",w.value):document.createTextNode(w.value));}
@@ -237,11 +385,8 @@ async function loadWorkbook(){
       const flush=()=>{if(items.length){pages.push({chapter:i,kind:"text",items,offset:offset++});items=[];test.body.replaceChildren();}};
       const fits=()=>test.body.scrollHeight<=test.body.clientHeight+1;
       const add=item=>{const n=block(item);test.body.append(n);if(fits()){items.push(item);return true;}n.remove();return false;};
-      const lines=(row.body||"").split("\n").map(s=>s.trim()).filter(Boolean);
-      const occurrences=new Map();
-      for(const line of lines){
-        const signature=hash(line),occurrence=occurrences.get(signature)||0;occurrences.set(signature,occurrence+1);
-        const m=line.match(/^(#{1,3}) (.*)$/),item={tag:m?(m[1].length===1?"h3":"h4"):"p",cls:m?"book-section-heading":line==="[writing line]"?"book-writing-line":"",words:words(m?m[2]:line).map((w,n)=>({...w,id:key+":"+signature+":"+occurrence+":"+n}))};
+      for(const item of parseExercises(key,row.body,baselineStatements)){
+        if(item.exercise){if(add(item))continue;if(items.length)flush();if(!add(item)){items.push(item);test.body.append(block(item));flush();}continue;}
         if(add(item))continue;
         if(items.length){flush();if(add(item))continue;}
         // Large paragraphs or headings are split at the largest measured fitting word boundary.
@@ -293,7 +438,7 @@ async function loadWorkbook(){
         if(page.kind==="photo"){const f=caption(...page.photo);if(f)body.append(f);}
         if(page.kind==="author"){body.append(make("h2","book-title","Chantel Coates"));}
       }else if(page.kind==="reflection"){sync=reflection(body,page);}
-      else for(const item of page.items)body.append(block(item,true));
+      else{if(page.items.some(item=>item.exercise))body.classList.add("flip-exercise-page");for(const item of page.items)body.append(block(item,true));}
       stage.append(p);if(sync)sync();
     }
     stage.classList.toggle("spread",spread&&index>0);
@@ -309,14 +454,14 @@ async function loadWorkbook(){
   function go(i){if(i<0||i>=pages.length||!canLeave()){select.value=String(pages[index]?.chapter??-1);return;}resetSpeech();const direction=Math.sign(i-index);index=i;render(direction);}
   function advance(){go(index+(spread&&index>0?2:1));}
   function back(){go(index>1&&spread?Math.max(1,index-2):Math.max(0,index-1));}
-  next.onclick=advance;prev.onclick=back;select.onchange=()=>go(pages.findIndex(p=>p.chapter===Number(select.value)));
+  next.onclick=advance;prev.onclick=back;select.onchange=()=>{const value=select.value;if(value.startsWith("ex:")){const key=value.slice(3);go(pages.findIndex(p=>p.kind==="text"&&p.items.some(item=>item.field===key)));}else go(pages.findIndex(p=>p.chapter===Number(value)));};
   small.onclick=()=>{resetSpeech();font=Math.max(15,font-1);paginate();};large.onclick=()=>{resetSpeech();font=Math.min(25,font+1);paginate();};
-  function reflow(){clearTimeout(timer);timer=setTimeout(()=>{if(opened&&document.activeElement?.tagName!=="TEXTAREA"){resetSpeech();paginate();}},160);}
-  function keys(e){if(!opened||["TEXTAREA","INPUT","SELECT"].includes(e.target.tagName))return;if(e.key==="ArrowRight"){e.preventDefault();advance();}if(e.key==="ArrowLeft"){e.preventDefault();back();}if(e.key==="Escape")closeBook();}
+  function reflow(){clearTimeout(timer);timer=setTimeout(()=>{if(opened&&!["TEXTAREA","INPUT","SELECT"].includes(document.activeElement?.tagName)){resetSpeech();paginate();}},160);}
+  function keys(e){if(!opened||["TEXTAREA","INPUT","SELECT","BUTTON"].includes(e.target.tagName))return;if(e.key==="ArrowRight"){e.preventDefault();advance();}if(e.key==="ArrowLeft"){e.preventDefault();back();}if(e.key==="Escape")closeBook();}
   stage.addEventListener("touchstart",e=>{gesture=highlightMode||selectWords().length||e.target.closest("textarea,input,button,select,label")?null:{x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
   stage.addEventListener("touchend",e=>{if(!gesture||selectWords().length){gesture=null;return;}const t=e.changedTouches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;gesture=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){if(dx<0&&!next.disabled)advance();if(dx>0&&!prev.disabled)back();}},{passive:true});
   stage.addEventListener("touchcancel",()=>{gesture=null;},{passive:true});
-  function closeBook(){if(!canLeave())return;resetSpeech();document.removeEventListener("selectionchange",rememberSelection);opened=false;shell.hidden=true;document.body.style.overflow=oldOverflow;window.removeEventListener("resize",reflow);document.removeEventListener("keydown",keys);open.focus();}
+  async function closeBook(){if(!canLeave())return;if(!reviewer&&(pendingAnswers.size||answerSaveBusy)){if(answerSaveBusy){setAnswerStatus();return;}if(!await flushAnswers()){if(!answerSaveError)return;if(!confirm("Your latest exercise answers have not been saved. Close the book anyway? They will remain available during this visit."))return;}}resetSpeech();document.removeEventListener("selectionchange",rememberSelection);opened=false;shell.hidden=true;document.body.style.overflow=oldOverflow;window.removeEventListener("resize",reflow);document.removeEventListener("keydown",keys);open.focus();}
   close.onclick=closeBook;
   open.onclick=()=>{if(opened)return;oldOverflow=document.body.style.overflow;document.body.style.overflow="hidden";shell.hidden=false;opened=true;paginate();if(index===0)go(1);document.addEventListener("selectionchange",rememberSelection);if(!reviewer&&!highlightsLoaded)void loadHighlights();window.addEventListener("resize",reflow);document.addEventListener("keydown",keys);close.focus();};
 }
