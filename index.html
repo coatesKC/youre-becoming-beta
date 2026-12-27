@@ -223,7 +223,7 @@ function renderTrainingJournal(root,x){
 
 async function loadTrainingJournal(role){
  const home=el("journalhome"),root=el("journalhomeitems"),direct=new URLSearchParams(location.search).get("journal")==="2027";
- if(role!=="admin"){if(direct){home.hidden=false;root.textContent="This private preview is available to the administrator account only.";}return;}
+ if(role!=="admin"&&!(role==="planner_editor"&&(user.email||"").toLowerCase()==="louiedollz@gmail.com")){if(direct){home.hidden=false;root.textContent="This private preview is available only to approved reviewers.";}return;}
  home.hidden=false;root.textContent="Loading your journal…";
  const a=await db.from("yb_planner_templates").select("title,body,published").eq("title","You're Becoming — Training Journal (2027)").maybeSingle();
  root.replaceChildren();
